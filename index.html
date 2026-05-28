@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Ajay Kumar Karnakanti | Futuristic Dev Portfolio</title>
+  <!-- Google Fonts & Font Awesome -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #0a0f1e;
+      color: #eef5ff;
+      transition: background 0.3s ease, color 0.2s ease;
+      scroll-behavior: smooth;
+    }
+
+    /* Light Mode Variables */
+    body.light {
+      background: #f0f4fa;
+      color: #121826;
+    }
+
+    body.light .glass-card,
+    body.light .glass-nav,
+    body.light .glass-footer {
+      background: rgba(255, 255, 255, 0.65);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(0, 255, 255, 0.25);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+    }
+
+    body.light .neon-text {
+      color: #0a6c8c;
+      text-shadow: 0 0 4px #00ccff80;
+    }
+
+    body.light .skill-tag {
+      background: #e2e8f0;
+      color: #0b2b3b;
+    }
+
+    .glass-nav, .glass-card, .glass-footer {
+      background: rgba(15, 25, 45, 0.65);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(0, 255, 255, 0.3);
+      border-radius: 28px;
+      transition: all 0.3s ease;
+    }
+
+    .glass-nav {
+      padding: 0.8rem 2rem;
+      margin: 1.5rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      position: sticky;
+      top: 20px;
+      z-index: 100;
+      backdrop-filter: blur(16px);
+    }
+
+    .logo {
+      font-weight: 800;
+      font-size: 1.6rem;
+      background: linear-gradient(135deg, #aaffff, #3b82f6);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      letter-spacing: -0.5px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.8rem;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: inherit;
+      text-decoration: none;
+      font-weight: 500;
+      transition: 0.2s;
+      font-size: 0.95rem;
+    }
+
+    .nav-links a:hover {
+      color: #0ff;
+      text-shadow: 0 0 6px #0ff;
+    }
+
+    .theme-toggle {
+      cursor: pointer;
+      background: rgba(0, 255, 255, 0.15);
+      padding: 8px 12px;
+      border-radius: 40px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.9rem;
+      border: 1px solid rgba(0, 255, 255, 0.5);
+      transition: 0.2s;
+    }
+
+    .container {
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    section {
+      margin: 5rem 0;
+    }
+
+    /* hero */
+    .hero {
+      min-height: 85vh;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 2rem;
+    }
+
+    .hero-content {
+      flex: 1;
+    }
+
+    .hero-badge {
+      color: #0ff;
+      font-weight: 500;
+      letter-spacing: 1px;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 {
+      font-size: 3.4rem;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .typing-wrapper {
+      font-size: 1.7rem;
+      margin: 1.2rem 0;
+      font-weight: 600;
+      color: #b3f0ff;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      max-width: 550px;
+      margin: 1rem 0 2rem;
+      opacity: 0.85;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 12px 28px;
+      border-radius: 40px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      border: 1px solid transparent;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #0ff, #1e3a8a);
+      color: white;
+      box-shadow: 0 0 12px rgba(0, 255, 255, 0.4);
+    }
+
+    .btn-primary:hover {
+      transform: scale(1.02);
+      box-shadow: 0 0 18px #0ff;
+    }
+
+    .btn-outline {
+      border: 1px solid #0ff;
+      color: #0ff;
+      background: transparent;
+    }
+
+    .btn-outline:hover {
+      background: rgba(0, 255, 255, 0.1);
+      box-shadow: 0 0 8px #0ff;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .stat-item {
+      text-align: center;
+    }
+
+    .stat-number {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: #0ff;
+    }
+
+    /* glass cards */
+    .section-title {
+      font-size: 2.2rem;
+      font-weight: 700;
+      margin-bottom: 2rem;
+      display: inline-block;
+      border-left: 5px solid #0ff;
+      padding-left: 1rem;
+    }
+
+    .skills-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin: 2rem 0;
+    }
+
+    .skill-tag {
+      background: rgba(0, 255, 255, 0.15);
+      padding: 8px 22px;
+      border-radius: 40px;
+      font-weight: 500;
+      backdrop-filter: blur(4px);
+      transition: all 0.2s;
+      border: 1px solid rgba(0, 255, 255, 0.3);
+    }
+
+    .skill-tag:hover {
+      transform: translateY(-4px);
+      background: rgba(0, 255, 255, 0.3);
+      box-shadow: 0 0 12px #0ff;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .project-card {
+      padding: 1.8rem;
+      border-radius: 28px;
+      transition: transform 0.25s ease, box-shadow 0.3s;
+    }
+
+    .project-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 35px -12px rgba(0, 255, 255, 0.2);
+      border-color: #0ff;
+    }
+
+    .project-icon {
+      font-size: 2.2rem;
+      color: #0ff;
+      margin-bottom: 1rem;
+    }
+
+    .project-card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .tech-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 1rem 0;
+    }
+
+    .tech-stack span {
+      background: rgba(0, 0, 0, 0.4);
+      padding: 4px 12px;
+      border-radius: 30px;
+      font-size: 0.7rem;
+      font-weight: 500;
+    }
+
+    body.light .tech-stack span {
+      background: #d9e2ef;
+    }
+
+    /* contact & form */
+    .contact-flex {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+    .contact-info, .contact-form {
+      flex: 1;
+      padding: 2rem;
+      border-radius: 32px;
+    }
+    .contact-detail {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin: 1.2rem 0;
+    }
+    .contact-detail i {
+      width: 40px;
+      height: 40px;
+      background: rgba(0, 255, 255, 0.2);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 30px;
+      font-size: 1.3rem;
+      color: #0ff;
+    }
+    .form-group input, .form-group textarea {
+      width: 100%;
+      padding: 12px 16px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(0, 255, 255, 0.4);
+      border-radius: 32px;
+      color: inherit;
+      font-family: inherit;
+      margin-bottom: 1rem;
+      outline: none;
+      transition: 0.2s;
+    }
+    .form-group input:focus, .form-group textarea:focus {
+      border-color: #0ff;
+      box-shadow: 0 0 10px #0ff;
+    }
+    button[type="submit"] {
+      background: #0ff;
+      border: none;
+      padding: 12px 24px;
+      font-weight: bold;
+      border-radius: 40px;
+      color: #0a0f1e;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    button[type="submit"]:hover {
+      background: #7ff;
+      box-shadow: 0 0 14px cyan;
+    }
+    footer {
+      text-align: center;
+      padding: 2rem;
+      margin: 3rem 2rem 1.5rem;
+    }
+    .scroll-top {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: #0ff;
+      width: 48px;
+      height: 48px;
+      border-radius: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #0a0f1e;
+      font-size: 1.5rem;
+      cursor: pointer;
+      opacity: 0;
+      transition: 0.2s;
+      box-shadow: 0 0 12px cyan;
+    }
+    .scroll-top.show {
+      opacity: 1;
+    }
+    @media (max-width: 780px) {
+      .glass-nav {
+        flex-direction: column;
+        gap: 1rem;
+        align-items: center;
+      }
+      .hero h1 {
+        font-size: 2.2rem;
+      }
+      .container {
+        padding: 0 1.2rem;
+      }
+      .section-title {
+        font-size: 1.8rem;
+      }
+    }
+    .floating-effect {
+      animation: float 4s ease-in-out infinite;
+    }
+    @keyframes float {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+      100% { transform: translateY(0px); }
+    }
+    .glow-on-hover {
+      transition: all 0.2s;
+    }
+    .glow-on-hover:hover {
+      filter: drop-shadow(0 0 10px cyan);
+    }
+  </style>
+</head>
+<body>
+  <nav class="glass-nav">
+    <div class="logo">&lt;AjayK /&gt;</div>
+    <div class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+      <div class="theme-toggle" id="themeToggle">
+        <i class="fas fa-moon"></i> <span>Dark/Light</span>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- Hero Section -->
+    <section id="home">
+      <div class="hero">
+        <div class="hero-content" data-aos="fade-up">
+          <div class="hero-badge"><i class="fas fa-code"></i> Software Developer</div>
+          <h1>Ajay Kumar <span class="neon-text">Karnakanti</span></h1>
+          <div class="typing-wrapper">
+            <span id="typed-text"></span><span class="cursor">|</span>
+          </div>
+          <p>Java • Python • DSA | Building scalable solutions with modern design. Passionate about emerging tech and problem-solving.</p>
+          <div class="btn-group">
+            <a href="#" id="resumeBtn" class="btn btn-primary"><i class="fas fa-download"></i> Resume Download</a>
+            <a href="#contact" class="btn btn-outline"><i class="fas fa-paper-plane"></i> Hire Me</a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat-item"><div class="stat-number">3+</div><div>Projects</div></div>
+            <div class="stat-item"><div class="stat-number">5+</div><div>Tech Stacks</div></div>
+            <div class="stat-item"><div class="stat-number">Git</div><div>Contributor</div></div>
+          </div>
+        </div>
+        <div class="floating-effect">
+          <i class="fas fa-laptop-code" style="font-size: 10rem; color: rgba(0,255,255,0.2);"></i>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills">
+      <h2 class="section-title"><i class="fas fa-cogs"></i> Tech Arsenal</h2>
+      <div class="glass-card" style="padding: 1.8rem;">
+        <h3>💻 Programming Languages</h3>
+        <div class="skills-grid">
+          <span class="skill-tag">Java</span><span class="skill-tag">Python</span><span class="skill-tag">C (Basics)</span>
+        </div>
+        <h3>📚 Core & Web</h3>
+        <div class="skills-grid">
+          <span class="skill-tag">DSA</span><span class="skill-tag">OOP</span><span class="skill-tag">Operating Systems</span>
+          <span class="skill-tag">HTML5</span><span class="skill-tag">CSS3</span><span class="skill-tag">JavaScript</span>
+        </div>
+        <h3>🛠️ Tools & DB</h3>
+        <div class="skills-grid">
+          <span class="skill-tag">Git</span><span class="skill-tag">GitHub</span><span class="skill-tag">MySQL (Learning)</span>
+          <span class="skill-tag">MATLAB</span><span class="skill-tag">Image Processing</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Showcase -->
+    <section id="projects">
+      <h2 class="section-title"><i class="fas fa-rocket"></i> Featured Projects</h2>
+      <div class="projects-grid">
+        <div class="project-card glass-card">
+          <div class="project-icon"><i class="fas fa-chart-line"></i></div>
+          <h3>Hyperspectral Anomaly Detection</h3>
+          <p>MATLAB based model combining LNN, Superpixel segmentation & RPCA. Improved detection accuracy, reduced false positives.</p>
+          <div class="tech-stack"><span>MATLAB</span><span>Image Processing</span><span>ML Concepts</span></div>
+        </div>
+        <div class="project-card glass-card">
+          <div class="project-icon"><i class="fas fa-temperature-high"></i></div>
+          <h3>Temp Converter Web App</h3>
+          <p>Responsive real-time temperature converter with clean glassmorphism UI & smooth interactions.</p>
+          <div class="tech-stack"><span>HTML5</span><span>CSS3</span><span>JavaScript</span></div>
+        </div>
+        <div class="project-card glass-card">
+          <div class="project-icon"><i class="fas fa-users"></i></div>
+          <h3>Student Management System</h3>
+          <p>Full CRUD operations using Java, OOP & MySQL. Features: add, update, delete, view student records.</p>
+          <div class="tech-stack"><span>Java</span><span>MySQL</span><span>OOP</span><span>File Handling</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Certifications + Soft Skills Row -->
+    <section>
+      <div style="display: flex; flex-wrap: wrap; gap: 2rem;">
+        <div class="glass-card" style="flex:1; padding: 1.8rem;">
+          <h3><i class="fas fa-certificate"></i> Certifications</h3>
+          <ul style="margin-top: 1rem; list-style: none;">
+            <li>✅ Introduction to Python</li>
+            <li>✅ Emerging Technologies: Data Science</li>
+            <li>✅ VLSI Design – Skill Dzire</li>
+          </ul>
+        </div>
+        <div class="glass-card" style="flex:1; padding: 1.8rem;">
+          <h3><i class="fas fa-heart"></i> Soft Skills</h3>
+          <div class="skills-grid" style="margin-top: 1rem;">
+            <span class="skill-tag">Problem Solving</span><span class="skill-tag">Communication</span>
+            <span class="skill-tag">Teamwork</span><span class="skill-tag">Adaptability</span>
+          </div>
+          <h3 style="margin-top: 1rem;">🌐 Languages</h3>
+          <p>Telugu (Native) | English (Fluent) | Hindi (Fluent)</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Form + Info -->
+    <section id="contact">
+      <h2 class="section-title"><i class="fas fa-envelope-open-text"></i> Let's Connect</h2>
+      <div class="contact-flex">
+        <div class="contact-info glass-card">
+          <div class="contact-detail"><i class="fas fa-phone-alt"></i> +91 9949632722</div>
+          <div class="contact-detail"><i class="fas fa-envelope"></i> ajayuday28@gmail.com</div>
+          <div class="contact-detail"><i class="fab fa-github"></i> github.com/Ajaykumar403</div>
+          <div class="contact-detail"><i class="fas fa-map-marker-alt"></i> Kadapa, Andhra Pradesh, India</div>
+          <div style="margin-top: 1.5rem;"><i class="fas fa-graduation-cap"></i> B.Tech ECE (2022–Present) | GPA: 7.2/10</div>
+        </div>
+        <div class="contact-form glass-card">
+          <form id="portfolioForm">
+            <div class="form-group"><input type="text" placeholder="Full Name" required></div>
+            <div class="form-group"><input type="email" placeholder="Email Address" required></div>
+            <div class="form-group"><textarea rows="3" placeholder="Your Message / Opportunity"></textarea></div>
+            <button type="submit"><i class="fas fa-paper-plane"></i> Send Message</button>
+          </form>
+          <p id="formFeedback" style="margin-top: 12px; font-size: 0.8rem; color:#0ff;"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="glass-footer">
+    <p>© 2025 Ajay Kumar Karnakanti — Futuristic Dev Portfolio | Built with ☕ & Neon Dreams</p>
+    <div style="margin-top: 10px;">
+      <i class="fab fa-github" style="margin:0 8px;"></i> <i class="fab fa-linkedin"></i> <i class="fab fa-twitter"></i>
+    </div>
+  </footer>
+  <div class="scroll-top" id="scrollTopBtn"><i class="fas fa-arrow-up"></i></div>
+
+  <script>
+    // TYPING ANIMATION
+    const phrases = ["Java Developer", "Python Enthusiast", "DSA Problem Solver", "Building Scalable Apps", "✨ Innovator"];
+    let idx = 0, charIdx = 0, isDeleting = false;
+    const typedSpan = document.getElementById("typed-text");
+    function typeEffect() {
+      const current = phrases[idx];
+      if (isDeleting) {
+        typedSpan.innerText = current.substring(0, charIdx-1);
+        charIdx--;
+      } else {
+        typedSpan.innerText = current.substring(0, charIdx+1);
+        charIdx++;
+      }
+      if (!isDeleting && charIdx === current.length) {
+        isDeleting = true;
+        setTimeout(typeEffect, 1800);
+        return;
+      }
+      if (isDeleting && charIdx === 0) {
+        isDeleting = false;
+        idx = (idx+1) % phrases.length;
+        setTimeout(typeEffect, 300);
+        return;
+      }
+      setTimeout(typeEffect, isDeleting ? 70 : 120);
+    }
+    typeEffect();
+
+    // DARK / LIGHT MODE
+    const themeToggle = document.getElementById("themeToggle");
+    const body = document.body;
+    const loadTheme = () => {
+      if (localStorage.getItem("theme") === "light") {
+        body.classList.add("light");
+      } else {
+        body.classList.remove("light");
+      }
+    };
+    loadTheme();
+    themeToggle.addEventListener("click", () => {
+      if (body.classList.contains("light")) {
+        body.classList.remove("light");
+        localStorage.setItem("theme", "dark");
+      } else {
+        body.classList.add("light");
+        localStorage.setItem("theme", "light");
+      }
+    });
+
+    // RESUME DOWNLOAD (Generate dummy PDF-like or trigger alert with custom message)
+    const resumeBtn = document.getElementById("resumeBtn");
+    resumeBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      // Create a rich text resume data (simple download .txt or simulate PDF)
+      const resumeContent = `Ajay Kumar Karnakanti
+Software Developer | Java | Python | DSA
+Location: Kadapa, Andhra Pradesh, India
+Phone: +91 9949632722 | Email: ajayuday28@gmail.com
+
+PROFESSIONAL SUMMARY:
+Aspiring Software Developer with strong foundation in Java, Python, DSA. Passionate about scalable apps.
+
+EDUCATION:
+B.Tech – Electronics & Communication Engineering, Annamacharya University (2022–Present) GPA: 7.2/10
+
+TECHNICAL SKILLS: Java, Python, DSA, OOP, HTML, CSS, JS, Git, MySQL.
+
+PROJECTS:
+- Hyperspectral Anomaly Detection (MATLAB): Improved accuracy with LNN & RPCA.
+- Temperature Converter Web App: Real-time conversion, responsive UI.
+- Student Management System: CRUD, Java + MySQL, OOP concepts.
+
+CERTIFICATIONS: Python, Data Science, VLSI Design.
+LANGUAGES: Telugu, English, Hindi.
+Soft Skills: Problem-solving, Teamwork, Adaptability.`;
+      const blob = new Blob([resumeContent], { type: "text/plain" });
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = "Ajay_Kumar_Resume.txt";
+      link.click();
+      URL.revokeObjectURL(link.href);
+    });
+
+    // Contact form simulation + Neon alert
+    const form = document.getElementById("portfolioForm");
+    const feedback = document.getElementById("formFeedback");
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      feedback.innerHTML = "<i class='fas fa-check-circle'></i> Thanks! Ajay will reach out soon ✨";
+      feedback.style.color = "#0ff";
+      setTimeout(() => { feedback.innerHTML = ""; }, 3000);
+      form.reset();
+    });
+
+    // SMOOTH SCROLLING for all internal links
+    document.querySelectorAll('.nav-links a[href^="#"], .btn-outline[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        const targetId = this.getAttribute('href');
+        if (targetId && targetId !== "#") {
+          e.preventDefault();
+          const targetElem = document.querySelector(targetId);
+          if (targetElem) {
+            targetElem.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        }
+      });
+    });
+
+    // Scroll animations: Intersection Observer for fade-up effect (additional polish)
+    const animateElements = document.querySelectorAll('.project-card, .glass-card, .hero-content, .contact-flex > div');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0px)';
+        }
+      });
+    }, { threshold: 0.1 });
+    animateElements.forEach(el => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(30px)';
+      el.style.transition = 'opacity 0.6s ease, transform 0.5s ease';
+      observer.observe(el);
+    });
+
+    // Scroll to top button
+    const scrollBtn = document.getElementById("scrollTopBtn");
+    window.addEventListener("scroll", () => {
+      if (window.scrollY > 500) {
+        scrollBtn.classList.add("show");
+      } else {
+        scrollBtn.classList.remove("show");
+      }
+    });
+    scrollBtn.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    // fix for initial hero items not animated
+    setTimeout(() => {
+      document.querySelectorAll('.hero-content, .glass-card').forEach(el => {
+        if (el.style.opacity === '0') {
+          el.style.opacity = '1';
+          el.style.transform = 'translateY(0)';
+        }
+      });
+    }, 200);
+  </script>
+  <!-- Neon Hover effects & floating effects ensured -->
+  <style>
+    .cursor {
+      animation: blink 0.8s step-end infinite;
+      font-weight: 300;
+    }
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+    .glass-card, .glass-nav, .glass-footer {
+      transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+    }
+    body.light .glass-card {
+      background: rgba(245, 248, 255, 0.7);
+      border: 1px solid rgba(0, 180, 200, 0.5);
+    }
+    ::selection {
+      background: #0ff;
+      color: #0a0f1e;
+    }
+  </style>
+</body>
+</html>
